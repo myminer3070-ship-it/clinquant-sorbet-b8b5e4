@@ -116,11 +116,32 @@
   .copyright{text-align:center;margin-top:34px;font-size:.82rem;color:#5b6a80;}
   .placeholder{color:var(--cyan);}
 
-  @media(max-width:640px){
-    header h1{font-size:1.8rem;}
-    .nav-links a:not(.btn-quote){display:none;}
-    .cta-ghost{margin-left:0;margin-top:12px;}
-  }
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:1.4rem;line-height:1;padding:6px 12px;border-radius:8px;cursor:pointer;}
+      @media(max-width:768px){
+              .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+      }
+      @media(max-width:640px){
+              nav{position:relative;}
+              .nav-inner{flex-wrap:wrap;}
+              .nav-toggle{display:block;}
+              .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(6,11,24,.97);border-bottom:1px solid var(--line);padding:14px 22px;gap:6px;}
+              .nav-links.open{display:flex;}
+              .nav-links a{margin-left:0;padding:10px 0;font-size:1rem;}
+              .nav-links a.btn-quote{margin-top:8px;text-align:center;}
+              header{padding:90px 18px 70px;}
+              header h1{font-size:1.7rem;}
+              header p.sub{font-size:1rem;}
+              .cta,.cta-ghost{display:block;width:100%;margin:10px 0 0;text-align:center;}
+              .container{padding:0 16px;}
+              h2{font-size:1.5rem;}
+              .trust .container{gap:26px;}
+              .quote .panel{padding:24px;}
+              .step-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+      }
+      @media(max-width:400px){
+              header h1{font-size:1.45rem;}
+              .badge{font-size:.7rem;padding:6px 12px;}
+      }
 </style>
 </head>
 <body>
@@ -128,6 +149,7 @@
 <nav>
   <div class="nav-inner">
     <a class="logo" href="#">Global<span>Lines</span> Network</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <div class="nav-links">
       <a href="#services">Services</a>
       <a href="#sourcing">Sourcing</a>
