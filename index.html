@@ -95,7 +95,7 @@
   .form-note{text-align:center;font-size:.85rem;color:var(--muted);margin-top:6px;}
 
   /* Image banners (parallax strips between sections) */
-  .banner{height:300px;position:relative;background-attachment:fixed;background-position:center;background-size:cover;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;}
+  .banner{height:300px;position:relative;background-position:center;background-size:cover;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;}
   .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,11,24,.85),rgba(6,11,24,.55),rgba(6,11,24,.85));}
   .banner .quoteline{position:relative;z-index:1;max-width:760px;padding:0 22px;}
   .banner .quoteline p{font-family:'Orbitron',Arial,sans-serif;font-size:1.35rem;color:#fff;line-height:1.5;}
@@ -288,5 +288,7 @@
   <p class="copyright">© 2026 Global Lines Network. All rights reserved.</p>
 </footer>
 
-</body>
+<script>
+  (function(){var banners=document.querySelectorAll('.banner');function updateParallax(){banners.forEach(function(b){var rect=b.getBoundingClientRect();var offset=rect.top*0.4;b.style.backgroundPosition='center calc(50% + '+offset+'px)';});}window.addEventListener('scroll',updateParallax,{passive:true});window.addEventListener('resize',updateParallax);updateParallax();})();
+</script></body>
 </html>
