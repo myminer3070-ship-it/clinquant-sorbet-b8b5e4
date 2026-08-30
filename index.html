@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -493,11 +494,9 @@ footer{border-top:1px solid var(--border);margin-top:20px;padding:56px 0 30px;ba
       <div class="panel">
         <div class="field"><label>Shipping mode</label>
           <select id="c_mode">
-            <option value="express">Express Courier DDP</option>
-            <option value="air" selected>DDP Air Freight</option>
-            <option value="lcl">DDP Sea Freight — LCL</option>
-            <option value="fcl20">DDP Sea Freight — FCL 20ft</option>
-            <option value="fcl40">DDP Sea Freight — FCL 40ft</option>
+            <option value="air" selected>DDP Air Freight — $15 / kg</option>
+            <option value="lcl">DDP Sea Freight — LCL — $400 / CBM</option>
+            <option value="fcl">DDP Sea Freight — Full Container (FCL) — $350 / CBM</option>
           </select>
         </div>
         <div class="frow">
@@ -513,8 +512,15 @@ footer{border-top:1px solid var(--border);margin-top:20px;padding:56px 0 30px;ba
           <div class="field"><label>Duty rate assumption (%)</label><input id="c_duty" type="number" min="0" value="25" inputmode="decimal"></div>
           <div class="field"><label>Destination (FBA / warehouse)</label><input id="c_dest" type="text" value="Amazon ONT8" placeholder="e.g. ONT8, LAX9, your warehouse"></div>
         </div>
+        <div class="field"><label>Type of goods</label>
+          <select id="c_goods">
+            <option value="1">General goods (normal)</option>
+            <option value="1.35">Special — battery, liquid, powder or magnet</option>
+            <option value="1.9">Dangerous goods / hazmat</option>
+          </select>
+        </div>
         <button class="btn btn-primary btn-block btn-lg" id="c_go">Calculate estimate</button>
-        <p class="note">Estimates use 2026 planning bands and are illustrative. Battery, liquid, cosmetics and hazmat items may carry surcharges.</p>
+        <p class="note"><b style="color:var(--muted)">Note:</b> pricing depends on the kind of goods — normal goods are charged at the standard rate, while special items (battery, liquid, powder, magnet) and dangerous / hazmat goods carry higher rates. Base rates: air $15/kg · sea LCL $400/CBM · full container (FCL) $350/CBM. Final price also depends on exact chargeable weight, CBM, HS code and destination.</p>
       </div>
       <div class="panel" id="c_result">
         <div class="calc-empty">Enter your cargo details and press <b style="color:var(--muted)">Calculate estimate</b> to see a landed-cost breakdown.</div>
@@ -786,12 +792,11 @@ footer{border-top:1px solid var(--border);margin-top:20px;padding:56px 0 30px;ba
 
   /* ---------- CALCULATOR ---------- */
   var MODE={
-    express:{name:'Express Courier DDP',band:'3–7 business days',perKg:11,entry:120,basis:'kg'},
-    air:{name:'DDP Air Freight',band:'7–12 business days',perKg:7,entry:260,basis:'kg'},
-    lcl:{name:'DDP Sea LCL',band:'25–40 days',perCbm:210,minCbm:1,entry:260,basis:'cbm'},
-    fcl20:{name:'DDP Sea FCL 20ft',band:'22–38 days',flat:2600,entry:320,basis:'ctr'},
-    fcl40:{name:'DDP Sea FCL 40ft',band:'22–38 days',flat:3400,entry:320,basis:'ctr'}
+    air:{name:'DDP Air Freight',band:'7–12 business days',perKg:15,entry:260,basis:'kg'},
+    lcl:{name:'DDP Sea Freight — LCL',band:'25–40 days',perCbm:400,minCbm:1,entry:260,basis:'cbm'},
+    fcl:{name:'DDP Sea Freight — Full Container (FCL)',band:'22–38 days',perCbm:350,minCbm:1,entry:320,basis:'cbm'}
   };
+  var GOODS={"1":"General goods","1.35":"Special (battery / liquid / powder)","1.9":"Dangerous / hazmat"};
   function syncCalcInputs(){
     var m=$('#c_mode').value,basis=MODE[m].basis;
     $('#wrap_weight').style.display=(basis==='kg')?'':'none';
@@ -806,32 +811,34 @@ footer{border-top:1px solid var(--border);margin-top:20px;padding:56px 0 30px;ba
     var units=parseInt($('#c_units').value)||0;
     var value=parseFloat($('#c_value').value)||0;
     var dutyR=parseFloat($('#c_duty').value)||0;
+    var goods=parseFloat($('#c_goods').value)||1;
     var dest=$('#c_dest').value||'your destination';
-    var freight=0,delivery=0;
-    if(cfg.basis==='kg'){freight=kg*cfg.perKg;delivery=Math.max(cartons*8,kg*0.5);}
-    else if(cfg.basis==='cbm'){var c=Math.max(cbm,cfg.minCbm);freight=c*cfg.perCbm;delivery=cartons*14||c*40;}
-    else{freight=cfg.flat;delivery=cartons*11||350;}
+    var freight=0,delivery=0,c=0;
+    if(cfg.basis==='kg'){freight=kg*cfg.perKg;delivery=Math.round(Math.max(120,kg*0.3));}
+    else{c=Math.max(cbm,cfg.minCbm);freight=c*cfg.perCbm;delivery=(m==='fcl')?650:Math.round(Math.max(280,c*25));}
+    freight=Math.round(freight*goods);
     var entry=cfg.entry;
     var duty=value*dutyR/100;
     var total=freight+entry+duty+delivery;
     var per=units>0?total/units:null;
+    var base=cfg.basis==='kg'?(kg+' kg × $'+cfg.perKg+'/kg'):((Math.round(c*100)/100)+' CBM × $'+cfg.perCbm+'/CBM');
     $('#c_result').innerHTML=
       '<span class="badge-mode">'+esc(cfg.name)+' · '+esc(cfg.band)+'</span>'+
       '<h3 style="font-size:18px;margin-bottom:16px">Estimated landed cost to '+esc(dest)+'</h3>'+
-      '<div class="result-line"><span>Freight + origin handling</span><span>'+money(freight)+'</span></div>'+
+      '<div class="result-line"><span>Freight ('+esc(base)+(goods>1?' · '+esc(GOODS[$('#c_goods').value])+' ×'+goods:'')+')</span><span>'+money(freight)+'</span></div>'+
       '<div class="result-line"><span>Entry + MPF / bond</span><span>'+money(entry)+'</span></div>'+
       '<div class="result-line"><span>Duty ('+esc(dutyR)+'% of '+money(value)+')</span><span>'+money(duty)+'</span></div>'+
-      '<div class="result-line"><span>FBA / final delivery</span><span>'+money(delivery)+'</span></div>'+
+      '<div class="result-line"><span>Final delivery</span><span>'+money(delivery)+'</span></div>'+
       '<div class="result-total"><span class="muted">Estimated total landed</span><span class="big">'+money(total)+'</span></div>'+
       (per!=null?'<div class="result-line" style="border:none;padding-top:14px"><span>Per unit ('+units.toLocaleString()+' units)</span><span>$'+per.toFixed(2)+'</span></div>':'')+
       '<button class="btn btn-primary btn-block" style="margin-top:20px" id="c_toquote">Use these details in a quote →</button>'+
-      '<p class="note">Illustrative planning estimate using 2026 bands — not a guaranteed rate. Final pricing depends on exact dimensions, HTS code, product restrictions and capacity. Request a quote for firm numbers.</p>';
+      '<p class="note">Approximate estimate using Global Lines Network current rates (air $15/kg · sea LCL $400/CBM · full container $350/CBM). Price depends on the type of goods — normal, special (battery/liquid/powder) or dangerous/hazmat — plus exact weight, CBM, HS code and destination. Request a quote for a firm price.</p>';
     $('#c_toquote').addEventListener('click',function(){
       $('#q_service').value='Amazon FBA Shipping';
       $('#q_dest').value=dest;
       $('#q_cartons').value=cartons||'';
       $('#q_weight').value=kg||'';
-      $('#q_details').value='Calculator estimate — '+cfg.name+', ~'+money(total)+' landed'+(per!=null?(' (~$'+per.toFixed(2)+'/unit)'):'')+'. Declared value '+money(value)+', duty assumption '+dutyR+'%.';
+      $('#q_details').value='Calculator estimate — '+cfg.name+', ~'+money(total)+' landed'+(per!=null?(' (~$'+per.toFixed(2)+'/unit)'):'')+'. Goods: '+GOODS[$('#c_goods').value]+'. Declared value '+money(value)+', duty assumption '+dutyR+'%.';
       go('quote');
     });
   }
@@ -965,3 +972,4 @@ footer{border-top:1px solid var(--border);margin-top:20px;padding:56px 0 30px;ba
 
 </body>
 </html>
+
