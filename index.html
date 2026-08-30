@@ -1,295 +1,943 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Lines Network | China Sourcing, Manufacturing & Freight to USA - Sea, Air, DDP, Amazon FBA</title>
-<meta name="description" content="Global Lines Network: your complete China-to-USA supply chain partner. Product sourcing, factory production, quality inspection, sea & air freight, door-to-door DDP and Amazon FBA shipping. Free quote in 24 hours.">
-<meta name="keywords" content="freight forwarder China to USA, China sourcing agent, product sourcing China, manufacturing in China, shipping from China to USA, DDP shipping, Amazon FBA freight forwarder">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#060B18; --bg2:#0B1428; --panel:rgba(255,255,255,.045);
-    --line:rgba(0,229,255,.18); --cyan:#00E5FF; --violet:#7C4DFF;
-    --text:#E8EEF6; --muted:#93A1B5; --glow:0 0 24px rgba(0,229,255,.25);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;
-    background:
-      radial-gradient(700px 400px at 85% -5%,rgba(124,77,255,.16),transparent 60%),
-      radial-gradient(800px 500px at 10% 15%,rgba(0,229,255,.10),transparent 60%),
-      linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);
-    background-size:auto,auto,44px 44px,44px 44px;}
-  .container{max-width:1120px;margin:0 auto;padding:0 22px;}
-  h1,h2,.logo{font-family:'Orbitron',Arial,sans-serif;letter-spacing:.02em;}
-
-  /* Nav */
-  nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:rgba(6,11,24,.75);border-bottom:1px solid var(--line);}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;max-width:1120px;margin:0 auto;}
-  .logo{font-size:1.05rem;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;}
-  .logo span{color:var(--cyan);}
-  .nav-links a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:600;}
-  .nav-links a:hover{color:var(--cyan);}
-  .btn-quote{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101d !important;padding:10px 20px;border-radius:999px;font-weight:800;box-shadow:var(--glow);}
-
-  /* Hero */
-  header{text-align:center;padding:130px 22px 110px;position:relative;
-    background:
-      linear-gradient(180deg,rgba(6,11,24,.82) 0%,rgba(6,11,24,.72) 55%,var(--bg) 100%),
-      url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=60') center/cover no-repeat;}
-  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 18px;font-size:.8rem;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;margin-bottom:26px;background:var(--panel);}
-  header h1{font-size:2.6rem;font-weight:700;max-width:850px;margin:0 auto 18px;line-height:1.25;}
-  header h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  header p.sub{font-size:1.12rem;color:var(--muted);max-width:680px;margin:0 auto 36px;}
-  .cta{display:inline-block;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101d;font-weight:800;font-size:1.05rem;padding:16px 42px;border-radius:999px;text-decoration:none;box-shadow:var(--glow);transition:transform .15s;}
-  .cta:hover{transform:translateY(-2px);}
-  .cta-ghost{display:inline-block;margin-left:14px;color:var(--cyan);border:1px solid var(--line);padding:15px 32px;border-radius:999px;text-decoration:none;font-weight:600;background:var(--panel);}
-
-  /* Trust bar */
-  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);padding:30px 22px;}
-  .trust .container{display:flex;flex-wrap:wrap;justify-content:center;gap:52px;text-align:center;}
-  .trust b{display:block;font-size:1.35rem;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .trust small{color:var(--muted);}
-
-  section{padding:80px 0;}
-  .kicker{text-align:center;color:var(--cyan);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;}
-  h2{font-size:1.9rem;text-align:center;margin-bottom:46px;color:#fff;}
-
-  /* Cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;}
-  .card:hover{transform:translateY(-5px);box-shadow:var(--glow);}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.7;}
-  .card .icon{font-size:1.9rem;display:block;margin-bottom:14px;}
-  .card h3{color:#fff;margin-bottom:8px;font-size:1.08rem;}
-  .card p{color:var(--muted);font-size:.95rem;}
-  .tag{display:inline-block;margin-top:14px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
-
-  /* Steps */
-  .steps-bg{background:linear-gradient(180deg,transparent,rgba(0,229,255,.04),transparent);}
-  .step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;text-align:center;}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 22px;}
-  .step .num{width:50px;height:50px;line-height:48px;border-radius:50%;margin:0 auto 14px;font-family:'Orbitron';font-weight:700;font-size:1.15rem;color:var(--cyan);border:1px solid var(--cyan);box-shadow:var(--glow);}
-  .step h3{color:#fff;margin-bottom:6px;font-size:1rem;}
-  .step p{color:var(--muted);font-size:.92rem;}
-
-  /* FAQ */
-  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:18px 22px;}
-  summary{font-weight:600;color:#fff;cursor:pointer;}
-  summary:hover{color:var(--cyan);}
-  details p{margin-top:10px;color:var(--muted);}
-
-  /* Quote form */
-  .quote{position:relative;}
-  .quote .panel{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:42px;box-shadow:var(--glow);}
-  form{display:grid;gap:14px;}
-  input,select,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);font-size:1rem;font-family:inherit;background:rgba(6,11,24,.7);color:var(--text);}
-  input::placeholder,textarea::placeholder{color:#6b7a90;}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.15);}
-  textarea{min-height:110px;}
-  form button{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04101d;font-weight:800;font-size:1.05rem;padding:15px;border:none;border-radius:999px;cursor:pointer;box-shadow:var(--glow);}
-  .form-note{text-align:center;font-size:.85rem;color:var(--muted);margin-top:6px;}
-
-  /* Image banners (parallax strips between sections) */
-  .banner{height:300px;position:relative;background-position:center;background-size:cover;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;}
-  .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,11,24,.85),rgba(6,11,24,.55),rgba(6,11,24,.85));}
-  .banner .quoteline{position:relative;z-index:1;max-width:760px;padding:0 22px;}
-  .banner .quoteline p{font-family:'Orbitron',Arial,sans-serif;font-size:1.35rem;color:#fff;line-height:1.5;}
-  .banner .quoteline p span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .banner-port{background-image:url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=60');}
-  .banner-warehouse{background-image:url('https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1920&q=60');}
-  @media(max-width:768px){.banner{height:220px;}.banner .quoteline p{font-size:1.05rem;}}
-
-  /* Quote section background */
-  .quote{background:
-      linear-gradient(180deg,var(--bg) 0%,rgba(6,11,24,.78) 30%,rgba(6,11,24,.78) 70%,var(--bg) 100%),
-      url('https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1920&q=60') center/cover no-repeat;}
-
-  /* Footer */
-  footer{border-top:1px solid var(--line);padding:52px 22px 34px;background:rgba(6,11,24,.6);}
-  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;max-width:1120px;margin:0 auto;font-size:.94rem;color:var(--muted);}
-  footer h4{color:#fff;margin-bottom:10px;font-size:1rem;}
-  .copyright{text-align:center;margin-top:34px;font-size:.82rem;color:#5b6a80;}
-  .placeholder{color:var(--cyan);}
-
-  .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);font-size:1.4rem;line-height:1;padding:6px 12px;border-radius:8px;cursor:pointer;}
-      @media(max-width:768px){
-              .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
-      }
-      @media(max-width:640px){
-              nav{position:relative;}
-              .nav-inner{flex-wrap:wrap;}
-              .nav-toggle{display:block;}
-              .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(6,11,24,.97);border-bottom:1px solid var(--line);padding:14px 22px;gap:6px;}
-              .nav-links.open{display:flex;}
-              .nav-links a{margin-left:0;padding:10px 0;font-size:1rem;}
-              .nav-links a.btn-quote{margin-top:8px;text-align:center;}
-              header{padding:90px 18px 70px;}
-              header h1{font-size:1.7rem;}
-              header p.sub{font-size:1rem;}
-              .cta,.cta-ghost{display:block;width:100%;margin:10px 0 0;text-align:center;}
-              .container{padding:0 16px;}
-              h2{font-size:1.5rem;}
-              .trust .container{gap:26px;}
-              .quote .panel{padding:24px;}
-              .step-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
-      }
-      @media(max-width:400px){
-              header h1{font-size:1.45rem;}
-              .badge{font-size:.7rem;padding:6px 12px;}
-      }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Global Lines Network — China to USA product sourcing, manufacturing, quality inspection and freight forwarding. Sea, air, DDP and Amazon FBA.">
 </head>
 <body>
+<title>Global Lines Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#0a0e1a; --bg2:#0c1120; --surface:#111828; --surface2:#151d31; --surface3:#0e1424;
+  --border:#1f2942; --border2:#2a3656;
+  --text:#e7ecf7; --muted:#93a0bd; --faint:#5f6d8c;
+  --cyan:#25d3ee; --blue:#3b82f6; --indigo:#6366f1;
+  --grad:linear-gradient(120deg,#25d3ee,#3b82f6);
+  --grad2:linear-gradient(120deg,#22d3ee,#6366f1);
+  --ok:#34d399; --warn:#fbbf24; --danger:#f87171;
+  --maxw:1180px; --r:14px;
+  --disp:'Chakra Petch',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1100px 600px at 78% -8%,rgba(59,130,246,.16),transparent 60%),
+  radial-gradient(900px 520px at 6% 4%,rgba(37,211,238,.12),transparent 55%),
+  var(--bg);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(120,150,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,220,.045) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 90%)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--disp);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--cyan)}
+.muted{color:var(--muted)}
+.tabnum{font-variant-numeric:tabular-nums}
 
-<nav>
+/* NAV */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(9,13,24,.78);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:26px}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.04em;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:9px}
+.logo .mark{width:26px;height:26px;border-radius:7px;background:var(--grad);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 0 18px rgba(37,211,238,.4)}
+.logo .mark svg{width:16px;height:16px;display:block}
+.logo b{font-weight:700}
+.nav-links{display:flex;gap:6px;margin-left:auto;align-items:center}
+.nav-links a{padding:8px 12px;border-radius:9px;font-size:14.5px;font-weight:500;color:var(--muted);transition:.16s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{content:"";display:block;height:2px;margin-top:5px;border-radius:2px;background:var(--grad)}
+.btn{font-family:var(--body);font-weight:600;font-size:14.5px;border:none;cursor:pointer;border-radius:10px;padding:10px 18px;transition:.16s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--grad);color:#04121f;box-shadow:0 6px 20px -6px rgba(37,211,238,.5)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-lg{padding:14px 26px;font-size:16px;border-radius:12px}
+.btn-block{width:100%;justify-content:center}
+.nav-acct{display:flex;gap:6px;align-items:center}
+.hamb{display:none;background:none;border:1px solid var(--border2);border-radius:9px;color:var(--text);width:40px;height:38px;font-size:18px;cursor:pointer}
+
+/* ROUTES */
+main{min-height:70vh}
+.route{display:none;animation:fade .35s ease}
+.route.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section.band{padding:74px 0}
+section.band.tight{padding:52px 0}
+.section-head{max-width:660px;margin:0 auto 44px;text-align:center}
+.section-head h2{font-size:clamp(26px,4vw,38px);margin:12px 0 12px}
+.section-head p{color:var(--muted);font-size:17px}
+
+/* HERO */
+.hero{padding:78px 0 60px;position:relative;overflow:hidden}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border2);background:rgba(37,211,238,.06);border-radius:999px;padding:7px 15px;font-family:var(--disp);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;color:var(--cyan)}
+.hero h1{font-size:clamp(38px,6.4vw,68px);margin:22px 0 20px;letter-spacing:.01em}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:640px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.stat{background:var(--surface3);padding:26px 22px}
+.stat .k{font-family:var(--disp);font-weight:700;font-size:23px;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .v{color:var(--muted);font-size:14px;margin-top:6px}
+
+/* CARDS / GRID */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--surface),var(--surface3));border:1px solid var(--border);border-radius:var(--r);padding:26px;position:relative;overflow:hidden;transition:.18s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:.2s}
+.card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card .ico{width:46px;height:46px;border-radius:11px;background:rgba(37,211,238,.09);border:1px solid var(--border2);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:14.5px}
+.tag{display:inline-block;margin-top:14px;font-family:var(--disp);font-weight:600;letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:var(--cyan);border:1px solid var(--border2);border-radius:6px;padding:4px 9px}
+
+/* PROCESS */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{position:relative;padding-top:8px}
+.step .n{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--cyan);border:1px solid var(--border2);border-radius:9px;width:44px;height:44px;display:grid;place-items:center;background:var(--surface);margin-bottom:16px}
+.step h4{font-size:17px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px}
+
+/* TABLE */
+.tbl-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+table.plan{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+table.plan th,table.plan td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border)}
+table.plan thead th{background:var(--surface);font-family:var(--disp);font-weight:600;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+table.plan td:first-child{font-weight:600;color:var(--text)}
+table.plan tr:last-child td{border-bottom:none}
+table.plan .mode{color:var(--cyan);font-weight:600}
+
+/* CALCULATOR */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{background:linear-gradient(180deg,var(--surface),var(--surface3));border:1px solid var(--border);border-radius:16px;padding:28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px;letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;color:var(--text);padding:11px 13px;font-family:var(--body);font-size:15px;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(37,211,238,.15)}
+.field textarea{min-height:96px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--border2);font-size:15px}
+.result-line span:last-child{font-family:var(--mono);font-weight:600}
+.result-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:18px;border-top:1px solid var(--border2)}
+.result-total .big{font-family:var(--disp);font-weight:700;font-size:30px;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge-mode{display:inline-block;font-family:var(--mono);font-size:12px;background:rgba(37,211,238,.1);border:1px solid var(--border2);color:var(--cyan);border-radius:7px;padding:5px 10px;margin-bottom:14px}
+.note{font-size:12.5px;color:var(--faint);margin-top:16px;line-height:1.5}
+.calc-empty{color:var(--faint);text-align:center;padding:40px 0;font-size:14.5px}
+
+/* landed example */
+.landed{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}
+.landed .meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mchip{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.mchip .lab{font-family:var(--disp);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.mchip .val{font-weight:600;margin-top:6px;font-size:15px}
+.mchip .val.hl{color:var(--cyan)}
+
+/* milestones */
+.miles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative}
+.mile .dot{width:12px;height:12px;border-radius:50%;background:var(--grad);margin-bottom:12px;box-shadow:0 0 12px rgba(37,211,238,.6)}
+.mile h4{font-size:15px;margin-bottom:7px}
+.mile p{font-size:13px;color:var(--muted)}
+
+/* testimonials */
+.quote-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.quote-card p{font-size:15px;color:var(--text);margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:42px;height:42px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:var(--disp);font-weight:700;color:#04121f;font-size:15px}
+.who b{display:block;font-size:14px}
+.who span{font-size:12.5px;color:var(--faint)}
+.placeholder-note{text-align:center;font-size:13px;color:var(--faint);margin-top:22px}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.qa{border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+.qa button{width:100%;text-align:left;background:none;border:none;color:var(--text);font-family:var(--body);font-weight:600;font-size:16px;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.qa .plus{color:var(--cyan);font-size:22px;transition:.2s;flex:0 0 auto}
+.qa.open .plus{transform:rotate(45deg)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.qa .ans p{padding:0 20px 20px;color:var(--muted);font-size:14.5px}
+
+/* CTA band */
+.cta-band{background:linear-gradient(120deg,rgba(37,211,238,.1),rgba(99,102,241,.1));border:1px solid var(--border2);border-radius:20px;padding:52px;text-align:center}
+.cta-band h2{font-size:clamp(24px,4vw,34px);margin-bottom:14px}
+.cta-band p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+
+/* AUTH */
+.auth-wrap{max-width:440px;margin:0 auto}
+.auth-card{background:linear-gradient(180deg,var(--surface),var(--surface3));border:1px solid var(--border);border-radius:18px;padding:34px}
+.auth-card h2{font-size:26px;margin-bottom:6px}
+.auth-card>p.sub{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+.auth-alt{text-align:center;margin-top:20px;font-size:14px;color:var(--muted)}
+.auth-alt a{color:var(--cyan);font-weight:600}
+.form-msg{font-size:13.5px;padding:11px 14px;border-radius:10px;margin-bottom:16px;display:none}
+.form-msg.err{display:block;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:#fca5a5}
+.form-msg.ok{display:block;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#6ee7b7}
+
+/* PORTAL */
+.portal-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:34px}
+.portal-top h2{font-size:30px}
+.ship{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px}
+.ship-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.ship-id{font-family:var(--mono);font-size:13px;color:var(--faint)}
+.ship-route{font-family:var(--disp);font-weight:600;font-size:18px}
+.ship-route .arw{color:var(--cyan);margin:0 8px}
+.pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;font-family:var(--disp);letter-spacing:.05em;text-transform:uppercase}
+.pill.req{background:rgba(251,191,36,.14);color:#fcd34d;border:1px solid rgba(251,191,36,.3)}
+.pill.act{background:rgba(37,211,238,.14);color:var(--cyan);border:1px solid rgba(37,211,238,.3)}
+.ship-meta{display:flex;flex-wrap:wrap;gap:20px;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.ship-meta b{color:var(--text);font-weight:600}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.track .tstep{text-align:center;position:relative;padding-top:26px;font-size:12px;color:var(--faint)}
+.track .tstep::before{content:"";position:absolute;top:6px;left:50%;width:100%;height:2px;background:var(--border2)}
+.track .tstep:last-child::before{display:none}
+.track .tstep .tdot{position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--surface2);border:2px solid var(--border2);z-index:1}
+.track .tstep.done{color:var(--cyan)}
+.track .tstep.done .tdot{background:var(--grad);border-color:transparent;box-shadow:0 0 10px rgba(37,211,238,.6)}
+.empty-portal{text-align:center;padding:60px 20px;border:1px dashed var(--border2);border-radius:16px;color:var(--muted)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);margin-top:20px;padding:56px 0 30px;background:var(--surface3)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+.foot-grid h5{font-family:var(--disp);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.foot-grid a{display:block;color:var(--muted);font-size:14px;padding:5px 0}
+.foot-grid a:hover{color:var(--cyan)}
+.foot-brand p{color:var(--muted);font-size:14px;margin-top:14px;max-width:300px}
+.foot-bottom{border-top:1px solid var(--border);margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--faint)}
+
+/* misc */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.list-check{list-style:none;padding:0;margin:18px 0 0}
+.list-check li{padding:8px 0 8px 30px;position:relative;color:var(--muted);font-size:15px}
+.list-check li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--cyan);font-weight:700}
+.kicker-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.bilingual{font-family:var(--disp);font-weight:600}
+
+@media(max-width:920px){
+  .g3,.g4,.steps,.miles{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .calc,.split,.landed,.g2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:960px){
+  .nav-links{display:none;position:absolute;top:65px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;gap:2px;align-items:stretch;z-index:60}
+  .nav-links.show{display:flex}
+  .nav-links a{padding:12px;border-radius:9px}
+  .nav-links a.active::after{display:none}
+  .nav-links .nav-acct{flex-direction:column;align-items:stretch}
+  .nav-links .btn{margin-top:6px}
+  .hamb{display:block;margin-left:auto}
+}
+@media(max-width:680px){
+  .g3,.g4,.steps,.miles,.stats,.foot-grid{grid-template-columns:1fr}
+  section.band{padding:52px 0}
+  .cta-band{padding:34px 22px}
+  .track{grid-template-columns:repeat(2,1fr);gap:20px}
+  .track .tstep::before{display:none}
+}
+</style>
+
+<header class="nav">
   <div class="nav-inner">
-    <a class="logo" href="#">Global<span>Lines</span> Network</a>
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
-    <div class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#sourcing">Sourcing</a>
-      <a href="#how">How It Works</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn-quote" href="#quote">Get a Quote</a>
+    <div class="logo" data-nav="home">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h13M3 12l4-4M3 12l4 4M13 6l7 6-7 6" stroke="#04121f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>GLOBAL<b class="grad-text">LINES</b> NETWORK</span>
     </div>
+    <nav class="nav-links" id="navlinks">
+      <a data-nav="home">Home</a>
+      <a data-nav="services">Services</a>
+      <a data-nav="fba">FBA Shipping</a>
+      <a data-nav="calculator">Calculator</a>
+      <a data-nav="about">About</a>
+      <a data-nav="faq">FAQ</a>
+      <span class="nav-acct" id="navAcct"></span>
+      <button class="btn btn-primary" data-nav="quote">Get a Quote</button>
+    </nav>
+    <button class="hamb" id="hamb">☰</button>
   </div>
-</nav>
-
-<header>
-  <div class="badge">China → USA · Supply Chain Partner</div>
-  <h1>From <span class="grad">Factory Floor in China</span><br>to Your Door in the USA</h1>
-  <p class="sub">Product sourcing, manufacturing, quality inspection and freight forwarding — one partner for your entire supply chain. Sea, air, DDP and Amazon FBA.</p>
-  <a class="cta" href="#quote">Get a Free Quote in 24h</a>
-  <a class="cta-ghost" href="#sourcing">Explore Sourcing →</a>
 </header>
 
-<div class="trust">
-  <div class="container">
-    <div><b>End-to-End</b><small>Sourcing → Production → Delivery</small></div>
-    <div><b>24-Hour</b><small>Quote response time</small></div>
-    <div><b>DDP</b><small>All duties &amp; customs included</small></div>
-    <div><b>EN + 中文</b><small>Bilingual support team</small></div>
-  </div>
-</div>
+<main id="main">
 
-<section id="sourcing">
-  <div class="container">
-    <p class="kicker">New · Beyond Shipping</p>
-    <h2>Sourcing &amp; Production Services</h2>
-    <div class="grid">
-      <div class="card"><span class="icon">🔍</span><h3>Product Sourcing</h3><p>Tell us the product you want to sell — we find verified factories in China, compare prices, and negotiate on your behalf. You get factory-direct pricing without flying to China.</p><span class="tag">Verified Factories</span></div>
-      <div class="card"><span class="icon">🏭</span><h3>Manufacturing &amp; OEM/ODM</h3><p>Turn your idea into a real product. Custom production, private label, your own branding and packaging — we manage the factory from sample to mass production.</p><span class="tag">Private Label</span></div>
-      <div class="card"><span class="icon">✅</span><h3>Quality Inspection</h3><p>We inspect your goods at the factory before they ship — photos, videos and reports sent to you. No more surprises when the container arrives in the USA.</p><span class="tag">Pre-Shipment QC</span></div>
-      <div class="card"><span class="icon">🧪</span><h3>Sampling &amp; Prototyping</h3><p>Get product samples shipped to you fast before committing to a full order. Compare quality from multiple factories side by side.</p><span class="tag">Test Before You Buy</span></div>
+<!-- ================= HOME ================= -->
+<section class="route" id="route-home">
+  <div class="wrap hero">
+    <span class="hero-badge">China → USA · Supply Chain Partner</span>
+    <h1>From the Factory Floor in China<br>to <span class="grad-text">Your Door in the USA</span></h1>
+    <p class="lead">Product sourcing, manufacturing, quality inspection and freight forwarding — one accountable partner for your entire supply chain. Sea, air, DDP and Amazon FBA.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" data-nav="quote">Get a Free Quote in 24h</button>
+      <button class="btn btn-ghost btn-lg" data-nav="fba">FBA Shipping →</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">End-to-End</div><div class="v">Sourcing → Production → Delivery</div></div>
+      <div class="stat"><div class="k">24-Hour</div><div class="v">Quote response time</div></div>
+      <div class="stat"><div class="k">DDP</div><div class="v">All duties &amp; customs included</div></div>
+      <div class="stat"><div class="k bilingual">EN + 中文</div><div class="v">Bilingual support team</div></div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Beyond Shipping</span>
+        <h2>Sourcing &amp; Production Services</h2>
+        <p>Not just freight. We help you build the product before it ever ships.</p>
+      </div>
+      <div class="grid g4">
+        <div class="card"><div class="ico">🔍</div><h3>Product Sourcing</h3><p>Tell us what you want to sell — we find verified factories, compare prices and negotiate on your behalf. Factory-direct pricing without flying to China.</p><span class="tag">Verified factories</span></div>
+        <div class="card"><div class="ico">🏭</div><h3>Manufacturing &amp; OEM/ODM</h3><p>Turn your idea into a real product. Custom production, private label, your branding and packaging — managed from sample to mass production.</p><span class="tag">Private label</span></div>
+        <div class="card"><div class="ico">✅</div><h3>Quality Inspection</h3><p>We inspect goods at the factory before they ship — photos, videos and reports sent to you. No surprises when the container lands.</p><span class="tag">Pre-shipment QC</span></div>
+        <div class="card"><div class="ico">🧪</div><h3>Sampling &amp; Prototyping</h3><p>Get samples shipped to you fast before committing to a full order. Compare quality from multiple factories side by side.</p><span class="tag">Test before you buy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core Services</span>
+        <h2>Freight &amp; Logistics</h2>
+        <p>One partner. Factory to front door.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="ico">🚢</div><h3>Sea Freight (FCL &amp; LCL)</h3><p>Full or shared containers from Shenzhen, Shanghai, Ningbo and Qingdao to all US ports. Typical transit 18–35 days.</p></div>
+        <div class="card"><div class="ico">✈️</div><h3>Air Freight</h3><p>Fast air cargo for urgent or high-value shipments. Typical transit 5–10 days door to door.</p></div>
+        <div class="card"><div class="ico">🚪</div><h3>Door-to-Door DDP</h3><p>One all-inclusive price: pickup, shipping, US customs, duties and final delivery. Zero surprise fees.</p></div>
+        <div class="card"><div class="ico">📦</div><h3>Amazon FBA Shipping</h3><p>Direct to Amazon fulfillment centers with correct FBA labeling, prep and carton requirements — no rejected shipments.</p></div>
+        <div class="card"><div class="ico">🛃</div><h3>Customs Clearance</h3><p>China export and US import paperwork fully managed, so your cargo clears without delays.</p></div>
+        <div class="card"><div class="ico">🏬</div><h3>Warehousing &amp; Consolidation</h3><p>Free consolidation of goods from multiple suppliers in our China warehouse — ship together, save money.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:32px"><button class="btn btn-ghost" data-nav="services">See all services →</button></div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Simple Process</span><h2>How It Works</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h4>Tell us what you need</h4><p>A product to source, a factory to manage, or cargo to ship — reach us by WhatsApp, WeChat or the quote form.</p></div>
+        <div class="step"><div class="n">02</div><h4>Get a quote in 24h</h4><p>Clear, all-inclusive pricing with timelines. No hidden charges, ever.</p></div>
+        <div class="step"><div class="n">03</div><h4>We produce &amp; inspect</h4><p>Factory management and pre-shipment quality checks with photo and video reports.</p></div>
+        <div class="step"><div class="n">04</div><h4>Delivered to your door</h4><p>Shipping, US customs and final delivery handled — with tracking updates all the way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What Sellers Say</span><h2>Trusted by Importers &amp; Amazon Sellers</h2></div>
+      <div class="grid g3" id="testi"></div>
+      <p class="placeholder-note">These are sample slots — replace with your real customer reviews before going live.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="cta-band">
+        <span class="eyebrow">Start Now</span>
+        <h2>Ready to move your supply chain forward?</h2>
+        <p>Get a clear, all-inclusive quote within 24 hours — usually much faster.</p>
+        <button class="btn btn-primary btn-lg" data-nav="quote">Request Your Free Quote</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="route" id="route-services">
+  <div class="wrap band">
+    <div class="section-head"><span class="eyebrow">Full Capability</span><h2>Everything We Handle</h2><p>Sourcing, production and freight from China's factories to America's doorsteps — coordinated in one workflow.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="ico">🔍</div><h3>Product Sourcing</h3><p>Verified factory search, price comparison and negotiation. You get factory-direct pricing with a partner on the ground.</p><span class="tag">Verified factories</span></div>
+      <div class="card"><div class="ico">🏭</div><h3>Manufacturing / OEM / ODM</h3><p>Custom production and private label from sample to mass production, with your branding and packaging.</p><span class="tag">Private label</span></div>
+      <div class="card"><div class="ico">✅</div><h3>Quality Inspection</h3><p>Pre-shipment inspection at the factory with photo and video reports before cargo leaves China.</p><span class="tag">Pre-shipment QC</span></div>
+      <div class="card"><div class="ico">🧪</div><h3>Sampling &amp; Prototyping</h3><p>Fast samples so you can test quality across suppliers before committing to a full order.</p><span class="tag">Test first</span></div>
+      <div class="card"><div class="ico">🚢</div><h3>Sea Freight — FCL &amp; LCL</h3><p>Full and shared containers from major China ports to every US port. Typical transit 18–35 days.</p></div>
+      <div class="card"><div class="ico">✈️</div><h3>Air Freight</h3><p>Urgent and high-value cargo by air. Typical transit 5–10 days door to door.</p></div>
+      <div class="card"><div class="ico">🚪</div><h3>Door-to-Door DDP</h3><p>All-inclusive: pickup, freight, US customs, duties and final delivery in a single price.</p></div>
+      <div class="card"><div class="ico">📦</div><h3>Amazon FBA Shipping</h3><p>Correct FBA labels, prep and carton rules, delivery appointments — cargo Amazon accepts the first time.</p><span class="tag">FBA compliant</span></div>
+      <div class="card"><div class="ico">🛃</div><h3>Customs Clearance</h3><p>China export and US import documentation managed end to end for delay-free clearance.</p></div>
+      <div class="card"><div class="ico">🏬</div><h3>Warehousing &amp; Consolidation</h3><p>Free multi-supplier consolidation in our China warehouse — combine shipments and save on freight.</p></div>
+      <div class="card"><div class="ico">🧾</div><h3>Landed-Cost Planning</h3><p>Freight, duties, MPF/entry and final delivery separated line by line before you book.</p></div>
+      <div class="card"><div class="ico">📍</div><h3>End-to-End Tracking</h3><p>Milestone updates from supplier pickup through US delivery in your account portal.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:40px"><button class="btn btn-primary btn-lg" data-nav="quote">Get a Free Quote</button></div>
+  </div>
+</section>
+
+<!-- ================= FBA ================= -->
+<section class="route" id="route-fba">
+  <div class="wrap band">
+    <div class="section-head"><span class="eyebrow">China → USA FBA Route</span><h2>Amazon FBA Freight Forwarding</h2><p>We coordinate China-side pickup, FBA label readiness, freight mode, DDP scope, customs documents and the US Amazon delivery plan — from one workflow.</p></div>
+
+    <div class="split" style="margin-bottom:56px">
+      <div>
+        <span class="eyebrow">Quote-Ready Handoff</span>
+        <h3 style="font-size:26px;margin:12px 0 14px">Know what happens after you request a quote</h3>
+        <p class="muted">A China-to-USA FBA quote should quickly answer three questions: which freight mode fits the deadline, what duty or DDP scope is included, and whether labels, carton data and the delivery appointment are ready before pickup.</p>
+        <ul class="list-check">
+          <li>Supplier pickup city, cargo-ready date and China-side consolidation needs</li>
+          <li>Product description, HS code if available and declared customs value</li>
+          <li>Carton count, gross weight, dimensions, CBM and pallet requirements</li>
+          <li>Amazon shipment ID, FBA warehouse destination, label files and deadline</li>
+          <li>Preferred route: express, DDP air, DDP sea LCL, DDP sea FCL or standard</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">How We Review Your Shipment</span>
+        <div class="miles" style="grid-template-columns:1fr;margin-top:18px;gap:14px">
+          <div class="mile"><div class="dot"></div><h4>1 · Data check</h4><p>We flag missing carton, label, customs or warehouse details before pickup.</p></div>
+          <div class="mile"><div class="dot"></div><h4>2 · Route choice</h4><p>We compare speed, landed cost, DDP scope and Amazon receiving risk.</p></div>
+          <div class="mile"><div class="dot"></div><h4>3 · Booking scope</h4><p>The quote separates freight, duties, final delivery, appointments and exclusions.</p></div>
+          <div class="mile"><div class="dot"></div><h4>4 · FBA handoff</h4><p>Milestones tracked from supplier release through Amazon delivery.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="eyebrow">2026 Mode Planning</span>
+    <h3 style="font-size:24px;margin:12px 0 8px">Transit-time &amp; price bands for China → USA FBA</h3>
+    <p class="muted" style="margin-bottom:22px">Planning bands to decide whether a shipment belongs on express, DDP air, DDP sea LCL or DDP sea FCL before asking for a final quote.</p>
+    <div class="tbl-scroll">
+      <table class="plan">
+        <thead><tr><th>Mode</th><th>Best fit</th><th>Planning timeline</th><th>Cost band</th><th>Verify before booking</th></tr></thead>
+        <tbody>
+          <tr><td class="mode">Express DDP</td><td>Samples, launch emergencies, very small replenishments</td><td>3–7 business days after pickup</td><td>Premium small-parcel, by chargeable kg</td><td>Battery, liquid, cosmetics, brand or hazmat restrictions</td></tr>
+          <tr><td class="mode">DDP Air</td><td>Stockout prevention, lighter replenishment, launch inventory</td><td>7–12 business days door-to-FBA</td><td>Mid/high, by chargeable kg + customs</td><td>Carton dimensions, FBA labels, HTS/duty, appointment scope</td></tr>
+          <tr><td class="mode">DDP Sea LCL</td><td>Too large for air, not a full container</td><td>25–40 days door-to-FBA</td><td>Lower, driven by CBM, minimums, duties</td><td>CBM, carton count, consolidation, ISF, redelivery rules</td></tr>
+          <tr><td class="mode">DDP Sea FCL</td><td>Larger restocks with predictable demand</td><td>22–38 days to delivery planning</td><td>Best per-unit freight at scale</td><td>Importer plan, MPF/HMF/ISF, drayage, appointment delivery</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Planning bands, not guaranteed rates. Final pricing depends on supplier address, warehouse destination, chargeable weight, CBM, HTS code, declared value, product restrictions, peak-season capacity and Amazon appointment rules. Try the <a class="grad-text" style="font-weight:600;cursor:pointer" data-nav="calculator">shipping calculator</a> for a first-pass estimate.</p>
+
+    <div style="margin:56px 0 0">
+      <span class="eyebrow">Shipment Visibility</span>
+      <h3 style="font-size:24px;margin:12px 0 22px">The FBA milestones that make a quote operational</h3>
+      <div class="miles">
+        <div class="mile"><div class="dot"></div><h4>Supplier ready</h4><p>Cargo-ready date, address, carton count, dimensions, packing list and pickup window confirmed.</p></div>
+        <div class="mile"><div class="dot"></div><h4>Labels checked</h4><p>FBA shipment ID, carton labels, pallet notes and split destinations verified before cartons leave China.</p></div>
+        <div class="mile"><div class="dot"></div><h4>Customs data reviewed</h4><p>Product description, HS code, declared value, importer responsibility, duties and DDP exclusions.</p></div>
+        <div class="mile"><div class="dot"></div><h4>Delivery appointment</h4><p>Final delivery, appointment assumptions, redelivery risk and proof needed for Amazon receiving.</p></div>
+      </div>
+    </div>
+
+    <div style="margin:56px 0 0">
+      <span class="eyebrow">Worked Example</span>
+      <h3 style="font-size:24px;margin:12px 0 8px">What landed-cost math looks like before a booking</h3>
+      <p class="muted" style="margin-bottom:22px">Illustrative: Shenzhen → Amazon ONT8, 36 cartons, 420 kg chargeable, 1,200 units, DDP air, $12,000 declared value, 25% duty assumption. The point is the quote structure, not the exact rate.</p>
+      <div class="landed">
+        <div class="meta">
+          <div class="mchip"><div class="lab">Lane</div><div class="val">Shenzhen → ONT8</div></div>
+          <div class="mchip"><div class="lab">Mode</div><div class="val hl">DDP Air</div></div>
+          <div class="mchip"><div class="lab">Cargo</div><div class="val">36 cartons / 420 kg</div></div>
+          <div class="mchip"><div class="lab">Unit result</div><div class="val hl">$5.57 landed / unit</div></div>
+        </div>
+        <div class="panel">
+          <div class="result-line"><span>Freight + origin</span><span>$2,940</span></div>
+          <div class="result-line"><span>Entry + MPF/bond</span><span>$260</span></div>
+          <div class="result-line"><span>Duty assumption (25%)</span><span>$3,000</span></div>
+          <div class="result-line"><span>FBA final delivery</span><span>$480</span></div>
+          <div class="result-total"><span class="muted">Total landed</span><span class="big">$6,680</span></div>
+          <p class="note">Actual duties depend on HTS code, country of origin, declared value and current tariff programs. Use this as a quote-review format, then get your exact numbers with a quote.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px"><button class="btn btn-primary btn-lg" data-nav="quote">Start an FBA Quote</button></div>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="route" id="route-calculator">
+  <div class="wrap band">
+    <div class="section-head"><span class="eyebrow">Shipping Cost Calculator</span><h2>Estimate your China → USA freight</h2><p>A first-pass planning estimate across express, DDP air and DDP sea. Not a guaranteed quote — request a real quote when your details are ready.</p></div>
+    <div class="calc">
+      <div class="panel">
+        <div class="field"><label>Shipping mode</label>
+          <select id="c_mode">
+            <option value="express">Express Courier DDP</option>
+            <option value="air" selected>DDP Air Freight</option>
+            <option value="lcl">DDP Sea Freight — LCL</option>
+            <option value="fcl20">DDP Sea Freight — FCL 20ft</option>
+            <option value="fcl40">DDP Sea Freight — FCL 40ft</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="field" id="wrap_weight"><label>Chargeable weight (kg)</label><input id="c_weight" type="number" min="0" value="420" inputmode="decimal"></div>
+          <div class="field" id="wrap_cbm" style="display:none"><label>Volume (CBM)</label><input id="c_cbm" type="number" min="0" value="6" inputmode="decimal"></div>
+          <div class="field"><label>Carton count</label><input id="c_cartons" type="number" min="0" value="36" inputmode="numeric"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Units in shipment</label><input id="c_units" type="number" min="0" value="1200" inputmode="numeric"></div>
+          <div class="field"><label>Declared customs value ($)</label><input id="c_value" type="number" min="0" value="12000" inputmode="decimal"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Duty rate assumption (%)</label><input id="c_duty" type="number" min="0" value="25" inputmode="decimal"></div>
+          <div class="field"><label>Destination (FBA / warehouse)</label><input id="c_dest" type="text" value="Amazon ONT8" placeholder="e.g. ONT8, LAX9, your warehouse"></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" id="c_go">Calculate estimate</button>
+        <p class="note">Estimates use 2026 planning bands and are illustrative. Battery, liquid, cosmetics and hazmat items may carry surcharges.</p>
+      </div>
+      <div class="panel" id="c_result">
+        <div class="calc-empty">Enter your cargo details and press <b style="color:var(--muted)">Calculate estimate</b> to see a landed-cost breakdown.</div>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="banner banner-port">
-  <div class="quoteline"><p>One partner. <span>Factory to front door.</span></p></div>
-</div>
-
-<section id="services" class="steps-bg">
-  <div class="container">
-    <p class="kicker">Core Services</p>
-    <h2>Freight &amp; Logistics</h2>
-    <div class="grid">
-      <div class="card"><span class="icon">🚢</span><h3>Sea Freight (FCL &amp; LCL)</h3><p>Full or shared containers from Shenzhen, Shanghai, Ningbo and Qingdao to all US ports. Typical transit: 18–35 days.</p></div>
-      <div class="card"><span class="icon">✈️</span><h3>Air Freight</h3><p>Fast air cargo for urgent or high-value shipments. Typical transit: 5–10 days door to door.</p></div>
-      <div class="card"><span class="icon">🚪</span><h3>Door-to-Door DDP</h3><p>One all-inclusive price: pickup, shipping, US customs, duties and final delivery. Zero surprise fees.</p></div>
-      <div class="card"><span class="icon">📦</span><h3>Amazon FBA Shipping</h3><p>Direct to Amazon fulfillment centers with correct FBA labeling, prep and carton requirements — no rejected shipments.</p></div>
-      <div class="card"><span class="icon">🛃</span><h3>Customs Clearance</h3><p>China export and US import paperwork fully managed, so your cargo clears without delays.</p></div>
-      <div class="card"><span class="icon">🏬</span><h3>Warehousing &amp; Consolidation</h3><p>Free consolidation of goods from multiple suppliers in our China warehouse — ship together, save money.</p></div>
+<!-- ================= QUOTE ================= -->
+<section class="route" id="route-quote">
+  <div class="wrap band">
+    <div class="section-head"><span class="eyebrow">Get Started</span><h2>Request Your Free Quote</h2><p>We reply within 24 hours — usually much faster. Signed-in customers can track every quote from their portal.</p></div>
+    <div class="auth-wrap" style="max-width:640px">
+      <div class="auth-card">
+        <div class="form-msg" id="q_msg"></div>
+        <div class="frow">
+          <div class="field"><label>Your name</label><input id="q_name" type="text" placeholder="Full name"></div>
+          <div class="field"><label>Email</label><input id="q_email" type="email" placeholder="you@company.com"></div>
+        </div>
+        <div class="field"><label>Service needed</label>
+          <select id="q_service">
+            <option>Product Sourcing / Find a Factory</option>
+            <option>Manufacturing / OEM / Private Label</option>
+            <option>Quality Inspection</option>
+            <option>Sea Freight (FCL / LCL)</option>
+            <option>Air Freight</option>
+            <option>Door-to-Door DDP</option>
+            <option selected>Amazon FBA Shipping</option>
+            <option>Not sure — need advice</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Origin (China city)</label><input id="q_origin" type="text" placeholder="e.g. Shenzhen"></div>
+          <div class="field"><label>Destination (US)</label><input id="q_dest" type="text" placeholder="e.g. Amazon ONT8 / your warehouse"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Cartons</label><input id="q_cartons" type="number" min="0" placeholder="e.g. 36"></div>
+          <div class="field"><label>Weight (kg)</label><input id="q_weight" type="number" min="0" placeholder="e.g. 420"></div>
+        </div>
+        <div class="field"><label>Product &amp; details</label><textarea id="q_details" placeholder="Product description, HS code if known, target delivery date, anything else we should know…"></textarea></div>
+        <button class="btn btn-primary btn-block btn-lg" id="q_go">Request Free Quote</button>
+        <p class="note" id="q_acct_note"></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="how">
-  <div class="container">
-    <p class="kicker">Simple Process</p>
-    <h2>How It Works</h2>
-    <div class="step-grid">
-      <div class="step"><div class="num">01</div><h3>Tell Us What You Need</h3><p>A product to source, a factory to manage, or cargo to ship — WhatsApp, WeChat or the form below.</p></div>
-      <div class="step"><div class="num">02</div><h3>Get a Quote in 24h</h3><p>Clear, all-inclusive pricing with timelines. No hidden charges, ever.</p></div>
-      <div class="step"><div class="num">03</div><h3>We Produce &amp; Inspect</h3><p>Factory management and pre-shipment quality checks with photo and video reports.</p></div>
-      <div class="step"><div class="num">04</div><h3>Delivered to Your Door</h3><p>Shipping, US customs and final delivery handled — with tracking updates all the way.</p></div>
+<!-- ================= ABOUT ================= -->
+<section class="route" id="route-about">
+  <div class="wrap band">
+    <div class="section-head"><span class="eyebrow">About Us</span><h2>Your complete China → USA supply chain partner</h2></div>
+    <div class="split">
+      <div>
+        <p class="muted">Global Lines Network helps small and mid-sized US businesses and Amazon sellers build, produce and move products from China without the usual chaos of juggling a sourcing agent, a factory, a freight forwarder and a customs broker separately.</p>
+        <p class="muted" style="margin-top:16px">We combine sourcing and manufacturing on the front end with sea, air, DDP and Amazon FBA freight on the back end — so one accountable team owns the shipment from the factory floor to your door. Our bilingual EN + 中文 team keeps communication clear on both sides of the Pacific.</p>
+        <ul class="list-check">
+          <li>Verified factories and factory-direct pricing</li>
+          <li>Pre-shipment quality inspection with photo &amp; video</li>
+          <li>All-inclusive DDP: duties, customs and delivery in one price</li>
+          <li>Amazon FBA-compliant labeling, prep and appointments</li>
+          <li>24-hour quote response, tracking all the way</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">How We Review Claims</span>
+        <h3 style="font-size:20px;margin:12px 0 14px">Quote &amp; landed-cost standards</h3>
+        <p class="muted" style="font-size:14.5px">Every quote names the freight mode, the duty/DDP scope, final delivery and the exclusions before cargo leaves China. For ocean or customs-sensitive routes we identify the responsible broker and IOR/bond status. Line items are reviewed before booking — never generic freight-forwarder copy.</p>
+        <div style="margin-top:22px" class="kicker-row">
+          <span class="tag">Line items before booking</span>
+          <span class="tag">DDP scope named</span>
+          <span class="tag">Exclusions listed</span>
+        </div>
+      </div>
+    </div>
+    <div class="cta-band" style="margin-top:56px">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's plan your next shipment</h2>
+      <p>Email <b style="color:var(--cyan)">info@globallinesnetwork.com</b> or request a quote and we'll come back within 24 hours.</p>
+      <p class="muted" style="margin:0 auto 26px;max-width:520px;font-size:14px">Office: Room 101, No. 26 Sanxiang, Lvhe Dajie, Shipai, Tianhe District, Guangzhou, Guangdong, China</p>
+      <button class="btn btn-primary btn-lg" data-nav="quote">Get a Free Quote</button>
     </div>
   </div>
 </section>
 
-<div class="banner banner-warehouse">
-  <div class="quoteline"><p>Inspected in China. <span>Delivered in America.</span></p></div>
-</div>
-
-<section id="faq" class="steps-bg">
-  <div class="container">
-    <p class="kicker">Answers</p>
-    <h2>Frequently Asked Questions</h2>
-    <details><summary>How long does shipping from China to the USA take?</summary><p>Sea freight: usually 18–35 days depending on route (West Coast is faster than East Coast). Air freight: 5–10 days door to door. Express: 3–7 days.</p></details>
-    <details><summary>Can you find a product or factory for me?</summary><p>Yes. Send us the product (a link, photo or description), your target price and quantity. We locate verified factories, collect quotes, and send you a comparison — usually within a few days.</p></details>
-    <details><summary>Can I put my own brand on the products?</summary><p>Yes. We arrange OEM/ODM private-label production: your logo, your packaging, your design. We manage everything from sample approval to mass production.</p></details>
-    <details><summary>What does DDP mean?</summary><p>DDP = Delivered Duty Paid. One all-inclusive price covers shipping, US customs clearance, import duties and delivery to your address. You pay once and simply receive your goods.</p></details>
-    <details><summary>Can you ship directly to Amazon FBA warehouses?</summary><p>Yes. We ship to all US Amazon fulfillment centers and handle FBA labeling and carton requirements so your shipment is accepted the first time.</p></details>
-    <details><summary>What is the minimum order or shipment size?</summary><p>LCL (shared container) shipping starts from around 1 CBM. For sourcing and production, minimum order quantities depend on the factory — tell us your quantity and we'll find a factory that fits.</p></details>
-    <details><summary>How do I pay?</summary><p>Bank transfer (T/T) and other methods by agreement. Payment terms are confirmed clearly in your quote before anything is produced or shipped.</p></details>
+<!-- ================= FAQ ================= -->
+<section class="route" id="route-faq">
+  <div class="wrap band">
+    <div class="section-head"><span class="eyebrow">Answers</span><h2>Frequently Asked Questions</h2></div>
+    <div class="faq" id="faqList"></div>
   </div>
 </section>
 
-<section class="quote" id="quote">
-  <div class="container">
-    <p class="kicker">Start Now</p>
-    <h2>Get Your Free Quote</h2>
-    <div class="panel">
-      <!-- TO ACTIVATE THIS FORM: create a free account at formspree.io, then replace YOUR_FORM_ID below -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="Your email" required>
-        <select name="service" required>
-          <option value="" disabled selected>Select a service</option>
-          <option>Product Sourcing / Find a Factory</option>
-          <option>Manufacturing / OEM / Private Label</option>
-          <option>Quality Inspection</option>
-          <option>Sea Freight (FCL / LCL)</option>
-          <option>Air Freight</option>
-          <option>Door-to-Door DDP</option>
-          <option>Amazon FBA Shipping</option>
-          <option>Not sure — need advice</option>
-        </select>
-        <textarea name="details" placeholder="Tell us more: product or cargo details, quantity, weight/volume (CBM), pickup city in China, destination in USA" required></textarea>
-        <button type="submit">Request Free Quote</button>
-        <p class="form-note">We reply within 24 hours — usually much faster.</p>
-      </form>
+<!-- ================= LOGIN ================= -->
+<section class="route" id="route-login">
+  <div class="wrap band">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <span class="eyebrow">Customer Portal</span>
+        <h2 style="margin-top:10px">Welcome back</h2>
+        <p class="sub">Sign in to track your quotes and shipments.</p>
+        <div class="form-msg" id="li_msg"></div>
+        <div class="field"><label>Email</label><input id="li_email" type="email" placeholder="you@company.com"></div>
+        <div class="field"><label>Password</label><input id="li_pass" type="password" placeholder="••••••••"></div>
+        <button class="btn btn-primary btn-block btn-lg" id="li_go">Sign In</button>
+        <p class="auth-alt">No account yet? <a data-nav="register">Create one →</a></p>
+      </div>
     </div>
   </div>
 </section>
 
-<footer id="contact">
-  <div class="footer-grid">
-    <div>
-      <h4>Global Lines Network</h4>
-      <p>Your complete supply chain partner — sourcing, production and freight from China's factories to America's doorsteps.</p>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>Email: info@globallinesnetwork.com<br>
-      WhatsDDDDDDApp: <span class="placeholder">[J]</span><br>
-      WeChat: <span class="placeholder">[G
-  ]</span></p>
-    </div>
-    <div>
-      <h4>Office</h4>
-      <p><span class="placeholder">[Your office address in China — adding a real address builds trust with US customers]</span></p>
+<!-- ================= REGISTER ================= -->
+<section class="route" id="route-register">
+  <div class="wrap band">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <span class="eyebrow">Customer Portal</span>
+        <h2 style="margin-top:10px">Create your account</h2>
+        <p class="sub">Track quotes, shipments and milestones in one place.</p>
+        <div class="form-msg" id="rg_msg"></div>
+        <div class="field"><label>Full name</label><input id="rg_name" type="text" placeholder="Full name"></div>
+        <div class="field"><label>Email</label><input id="rg_email" type="email" placeholder="you@company.com"></div>
+        <div class="field"><label>Company (optional)</label><input id="rg_co" type="text" placeholder="Company name"></div>
+        <div class="frow">
+          <div class="field"><label>Password</label><input id="rg_pass" type="password" placeholder="At least 6 characters"></div>
+          <div class="field"><label>Confirm</label><input id="rg_pass2" type="password" placeholder="Repeat password"></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" id="rg_go">Create Account</button>
+        <p class="auth-alt">Already have an account? <a data-nav="login">Sign in →</a></p>
+      </div>
     </div>
   </div>
-  <p class="copyright">© 2026 Global Lines Network. All rights reserved.</p>
+</section>
+
+<!-- ================= PORTAL ================= -->
+<section class="route" id="route-portal">
+  <div class="wrap band">
+    <div class="portal-top">
+      <div>
+        <span class="eyebrow">Customer Portal</span>
+        <h2 id="p_hello">Your Dashboard</h2>
+        <p class="muted" id="p_sub"></p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" data-nav="quote">+ New Quote</button>
+        <button class="btn btn-ghost" id="p_logout">Log out</button>
+      </div>
+    </div>
+    <div id="p_ships"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo" data-nav="home"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h13M3 12l4-4M3 12l4 4M13 6l7 6-7 6" stroke="#04121f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>GLOBAL<b class="grad-text">LINES</b> NETWORK</span></div>
+        <p>Your complete supply chain partner — sourcing, production and freight from China's factories to America's doorsteps.</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a data-nav="home">Home</a><a data-nav="services">Services</a><a data-nav="about">About</a><a data-nav="faq">FAQ</a>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a data-nav="fba">Amazon FBA Shipping</a><a data-nav="services">Sea &amp; Air Freight</a><a data-nav="services">Door-to-Door DDP</a><a data-nav="calculator">Cost Calculator</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:info@globallinesnetwork.com">info@globallinesnetwork.com</a>
+        <a style="cursor:default">WhatsApp: add your number</a>
+        <a style="cursor:default">WeChat: add your ID</a>
+        <a style="cursor:default;white-space:normal">Office: Room 101, No. 26 Sanxiang, Lvhe Dajie, Shipai, Tianhe District, Guangzhou, Guangdong, China</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Global Lines Network. All rights reserved.</span>
+      <span>China → USA · Sourcing · Manufacturing · Freight · Amazon FBA</span>
+    </div>
+  </div>
 </footer>
 
 <script>
-  (function(){var banners=document.querySelectorAll('.banner');function updateParallax(){banners.forEach(function(b){var rect=b.getBoundingClientRect();var offset=rect.top*0.4;b.style.backgroundPosition='center calc(50% + '+offset+'px)';});}window.addEventListener('scroll',updateParallax,{passive:true});window.addEventListener('resize',updateParallax);updateParallax();})();
-</script></body>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     EMAIL SETUP — get quote requests in your inbox
+     ------------------------------------------------------------
+     1. Go to https://formspree.io and sign up (free plan is fine).
+     2. Create a new form; use the email where you want quotes sent.
+     3. Formspree gives you an endpoint like  https://formspree.io/f/abcdwxyz
+     4. Copy the ID after /f/  (e.g. "abcdwxyz") and paste it below.
+     Until you do this, quotes still save on the page but no email is sent.
+     ============================================================ */
+  var FORMSPREE_ID = "your_form_id";   // <-- paste your Formspree form ID here
+
+  var LS = {
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},
+    del:function(k){try{localStorage.removeItem(k);}catch(e){}}
+  };
+  function hash(str){var h=5381,i=str.length;while(i){h=(h*33)^str.charCodeAt(--i);}return (h>>>0).toString(16);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+  /* ---------- ROUTER ---------- */
+  var AUTH_ROUTES={portal:1};
+  function currentUser(){var e=LS.get('gln_session',null);if(!e)return null;var u=LS.get('gln_users',[]).filter(function(x){return x.email===e;});return u[0]||null;}
+  function go(route){location.hash='#/'+route;}
+  function render(){
+    var route=(location.hash.replace(/^#\/?/,'')||'home').split('/')[0];
+    if(!document.getElementById('route-'+route)) route='home';
+    if(AUTH_ROUTES[route] && !currentUser()) route='login';
+    $$('.route').forEach(function(s){s.classList.toggle('active',s.id==='route-'+route);});
+    $$('#navlinks a[data-nav]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===route);});
+    window.scrollTo(0,0);
+    $('#navlinks').classList.remove('show');
+    updateAcct();
+    if(route==='portal')renderPortal();
+    if(route==='quote')quoteAcctNote();
+  }
+  window.addEventListener('hashchange',render);
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-nav]');
+    if(t){e.preventDefault();go(t.getAttribute('data-nav'));}
+  });
+  $('#hamb').addEventListener('click',function(){$('#navlinks').classList.toggle('show');});
+
+  /* ---------- ACCOUNT NAV ---------- */
+  function updateAcct(){
+    var u=currentUser(),el=$('#navAcct');
+    if(u){el.innerHTML='<a data-nav="portal">Portal</a>';}
+    else{el.innerHTML='<a data-nav="login">Login</a>';}
+  }
+
+  /* ---------- TESTIMONIALS (editable placeholders) ---------- */
+  var testi=[
+    {t:"Add a real quote from a happy customer here — how Global Lines Network helped them source, produce or ship.",n:"Your Customer",r:"Amazon Seller"},
+    {t:"Replace this with a genuine review. Mention the service they used: sourcing, DDP freight or FBA delivery.",n:"Your Customer",r:"Importer"},
+    {t:"A short, specific testimonial builds trust fast — swap in your own before launch.",n:"Your Customer",r:"Brand Owner"}
+  ];
+  (function(){
+    $('#testi').innerHTML=testi.map(function(q){
+      var init=q.n.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+      return '<div class="quote-card"><p>“'+esc(q.t)+'”</p><div class="who"><div class="av">'+esc(init)+'</div><div><b>'+esc(q.n)+'</b><span>'+esc(q.r)+'</span></div></div></div>';
+    }).join('');
+  })();
+
+  /* ---------- FAQ ---------- */
+  var faqs=[
+    {q:"How long does shipping from China to the USA take?",a:"Express is about 3–7 business days, air freight roughly 5–12 days door to door, and sea freight typically 18–35 days depending on port pairs and whether it's LCL or FCL. We confirm a target timeline with every quote."},
+    {q:"Can you find a product or factory for me?",a:"Yes. Tell us the product you want to sell and we source verified factories, compare pricing and negotiate on your behalf — so you get factory-direct pricing without traveling to China."},
+    {q:"Can I put my own brand on the products?",a:"Absolutely. We handle OEM/ODM and private label — custom production, your branding and packaging, managed from sample through mass production."},
+    {q:"What does DDP mean?",a:"Delivered Duty Paid: one all-inclusive price covering pickup, freight, US customs clearance, duties and final delivery. No surprise fees at the border."},
+    {q:"Can you ship directly to Amazon FBA warehouses?",a:"Yes. We deliver directly to Amazon fulfillment centers with correct FBA labeling, prep, carton rules and delivery appointments so shipments aren't rejected."},
+    {q:"What is the minimum order or shipment size?",a:"We work with small and mid-sized sellers, from samples and first launches to full containers. There's no enterprise-volume requirement to get a clear plan."},
+    {q:"What should I send for a quote?",a:"Product description, supplier city, carton count, gross weight and dimensions, destination (FBA warehouse or address), target delivery date, and any regulated-product notes."},
+    {q:"How do I pay?",a:"Payment terms are confirmed with your quote. We'll walk you through accepted methods before booking — nothing is charged until you approve the scope."}
+  ];
+  (function(){
+    $('#faqList').innerHTML=faqs.map(function(f){
+      return '<div class="qa"><button>'+esc(f.q)+'<span class="plus">+</span></button><div class="ans"><p>'+esc(f.a)+'</p></div></div>';
+    }).join('');
+    $$('#faqList .qa button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var qa=b.parentElement,ans=qa.querySelector('.ans'),open=qa.classList.contains('open');
+        $$('#faqList .qa').forEach(function(x){x.classList.remove('open');x.querySelector('.ans').style.maxHeight=null;});
+        if(!open){qa.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}
+      });
+    });
+  })();
+
+  /* ---------- CALCULATOR ---------- */
+  var MODE={
+    express:{name:'Express Courier DDP',band:'3–7 business days',perKg:11,entry:120,basis:'kg'},
+    air:{name:'DDP Air Freight',band:'7–12 business days',perKg:7,entry:260,basis:'kg'},
+    lcl:{name:'DDP Sea LCL',band:'25–40 days',perCbm:210,minCbm:1,entry:260,basis:'cbm'},
+    fcl20:{name:'DDP Sea FCL 20ft',band:'22–38 days',flat:2600,entry:320,basis:'ctr'},
+    fcl40:{name:'DDP Sea FCL 40ft',band:'22–38 days',flat:3400,entry:320,basis:'ctr'}
+  };
+  function syncCalcInputs(){
+    var m=$('#c_mode').value,basis=MODE[m].basis;
+    $('#wrap_weight').style.display=(basis==='kg')?'':'none';
+    $('#wrap_cbm').style.display=(basis==='cbm')?'':'none';
+  }
+  $('#c_mode').addEventListener('change',syncCalcInputs); syncCalcInputs();
+  function calc(){
+    var m=$('#c_mode').value,cfg=MODE[m];
+    var kg=parseFloat($('#c_weight').value)||0;
+    var cbm=parseFloat($('#c_cbm').value)||0;
+    var cartons=parseInt($('#c_cartons').value)||0;
+    var units=parseInt($('#c_units').value)||0;
+    var value=parseFloat($('#c_value').value)||0;
+    var dutyR=parseFloat($('#c_duty').value)||0;
+    var dest=$('#c_dest').value||'your destination';
+    var freight=0,delivery=0;
+    if(cfg.basis==='kg'){freight=kg*cfg.perKg;delivery=Math.max(cartons*8,kg*0.5);}
+    else if(cfg.basis==='cbm'){var c=Math.max(cbm,cfg.minCbm);freight=c*cfg.perCbm;delivery=cartons*14||c*40;}
+    else{freight=cfg.flat;delivery=cartons*11||350;}
+    var entry=cfg.entry;
+    var duty=value*dutyR/100;
+    var total=freight+entry+duty+delivery;
+    var per=units>0?total/units:null;
+    $('#c_result').innerHTML=
+      '<span class="badge-mode">'+esc(cfg.name)+' · '+esc(cfg.band)+'</span>'+
+      '<h3 style="font-size:18px;margin-bottom:16px">Estimated landed cost to '+esc(dest)+'</h3>'+
+      '<div class="result-line"><span>Freight + origin handling</span><span>'+money(freight)+'</span></div>'+
+      '<div class="result-line"><span>Entry + MPF / bond</span><span>'+money(entry)+'</span></div>'+
+      '<div class="result-line"><span>Duty ('+esc(dutyR)+'% of '+money(value)+')</span><span>'+money(duty)+'</span></div>'+
+      '<div class="result-line"><span>FBA / final delivery</span><span>'+money(delivery)+'</span></div>'+
+      '<div class="result-total"><span class="muted">Estimated total landed</span><span class="big">'+money(total)+'</span></div>'+
+      (per!=null?'<div class="result-line" style="border:none;padding-top:14px"><span>Per unit ('+units.toLocaleString()+' units)</span><span>$'+per.toFixed(2)+'</span></div>':'')+
+      '<button class="btn btn-primary btn-block" style="margin-top:20px" id="c_toquote">Use these details in a quote →</button>'+
+      '<p class="note">Illustrative planning estimate using 2026 bands — not a guaranteed rate. Final pricing depends on exact dimensions, HTS code, product restrictions and capacity. Request a quote for firm numbers.</p>';
+    $('#c_toquote').addEventListener('click',function(){
+      $('#q_service').value='Amazon FBA Shipping';
+      $('#q_dest').value=dest;
+      $('#q_cartons').value=cartons||'';
+      $('#q_weight').value=kg||'';
+      $('#q_details').value='Calculator estimate — '+cfg.name+', ~'+money(total)+' landed'+(per!=null?(' (~$'+per.toFixed(2)+'/unit)'):'')+'. Declared value '+money(value)+', duty assumption '+dutyR+'%.';
+      go('quote');
+    });
+  }
+  $('#c_go').addEventListener('click',calc);
+
+  /* ---------- SHIPMENTS ---------- */
+  function newId(){return 'GLN-'+Date.now().toString(36).toUpperCase().slice(-6);}
+  function addShipment(rec){var all=LS.get('gln_shipments',[]);all.unshift(rec);LS.set('gln_shipments',all);}
+  function userShipments(email){return LS.get('gln_shipments',[]).filter(function(s){return s.email===email;});}
+
+  /* ---------- QUOTE ---------- */
+  function quoteAcctNote(){
+    var u=currentUser();
+    $('#q_acct_note').innerHTML=u
+      ? 'Signed in as <b style="color:var(--cyan)">'+esc(u.email)+'</b> — this quote will appear in your portal.'
+      : 'Tip: <a class="grad-text" style="cursor:pointer;font-weight:600" data-nav="register">create an account</a> to track your quotes and shipment milestones.';
+  }
+  function showMsg(el,type,text){el.className='form-msg '+type;el.textContent=text;}
+  $('#q_go').addEventListener('click',function(){
+    var name=$('#q_name').value.trim(),email=$('#q_email').value.trim();
+    var m=$('#q_msg');
+    if(!name||!email){showMsg(m,'err','Please add your name and email so we can send your quote.');return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){showMsg(m,'err','That email doesn’t look right — please check it.');return;}
+    var u=currentUser();
+    var rec={
+      id:newId(),email:u?u.email:email,contact:name,
+      service:$('#q_service').value,origin:$('#q_origin').value.trim()||'China',
+      dest:$('#q_dest').value.trim()||'USA',cartons:$('#q_cartons').value,weight:$('#q_weight').value,
+      details:$('#q_details').value.trim(),status:'Quote requested',created:Date.now()
+    };
+    LS.set('gln_leads',[rec].concat(LS.get('gln_leads',[])));
+    if(u) addShipment(rec);
+
+    function done(){
+      showMsg(m,'ok','✓ Quote request received! We reply within 24 hours'+(u?' — track it in your portal.':'. Create an account to track it.'));
+      ['q_origin','q_dest','q_cartons','q_weight','q_details'].forEach(function(id){$('#'+id).value='';});
+      if(u){setTimeout(function(){go('portal');},1200);}
+    }
+
+    // Email the quote to your inbox via Formspree, if configured
+    if(FORMSPREE_ID && FORMSPREE_ID!=='your_form_id'){
+      var btn=$('#q_go'); btn.disabled=true; showMsg(m,'ok','Sending your request…');
+      fetch('https://formspree.io/f/'+FORMSPREE_ID,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          _subject:'New quote request — '+rec.service+' ('+rec.id+')',
+          name:name, email:email, ref:rec.id, service:rec.service,
+          origin:rec.origin, destination:rec.dest, cartons:rec.cartons||'—',
+          weight_kg:rec.weight||'—', details:rec.details||'—'
+        })
+      }).then(function(r){
+        btn.disabled=false;
+        if(r.ok){ done(); }
+        else { showMsg(m,'err','We saved your request but the email didn’t go through — please also email info@globallinesnetwork.com.'); }
+      }).catch(function(){
+        btn.disabled=false;
+        showMsg(m,'err','We saved your request but couldn’t reach the mail service — please also email info@globallinesnetwork.com.');
+      });
+    } else {
+      done();
+    }
+  });
+
+  /* ---------- AUTH ---------- */
+  $('#rg_go').addEventListener('click',function(){
+    var name=$('#rg_name').value.trim(),email=$('#rg_email').value.trim().toLowerCase();
+    var p=$('#rg_pass').value,p2=$('#rg_pass2').value,co=$('#rg_co').value.trim();
+    var m=$('#rg_msg');
+    if(!name||!email||!p){showMsg(m,'err','Please fill in your name, email and a password.');return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){showMsg(m,'err','Please enter a valid email address.');return;}
+    if(p.length<6){showMsg(m,'err','Password should be at least 6 characters.');return;}
+    if(p!==p2){showMsg(m,'err','Passwords don’t match.');return;}
+    var users=LS.get('gln_users',[]);
+    if(users.some(function(x){return x.email===email;})){showMsg(m,'err','An account with that email already exists — try signing in.');return;}
+    users.push({name:name,email:email,company:co,pass:hash(p),created:Date.now()});
+    LS.set('gln_users',users);LS.set('gln_session',email);
+    $('#rg_pass').value='';$('#rg_pass2').value='';
+    go('portal');
+  });
+  $('#li_go').addEventListener('click',function(){
+    var email=$('#li_email').value.trim().toLowerCase(),p=$('#li_pass').value,m=$('#li_msg');
+    if(!email||!p){showMsg(m,'err','Enter your email and password.');return;}
+    var users=LS.get('gln_users',[]);
+    var u=users.filter(function(x){return x.email===email;})[0];
+    if(!u||u.pass!==hash(p)){showMsg(m,'err','Email or password is incorrect.');return;}
+    LS.set('gln_session',email);$('#li_pass').value='';
+    go('portal');
+  });
+  $('#p_logout').addEventListener('click',function(){LS.del('gln_session');go('home');});
+
+  /* ---------- PORTAL ---------- */
+  var TRACK=['Supplier ready','Labels checked','Customs reviewed','Delivered'];
+  function renderPortal(){
+    var u=currentUser();if(!u){go('login');return;}
+    $('#p_hello').textContent='Welcome, '+u.name.split(' ')[0];
+    $('#p_sub').textContent=u.email+(u.company?(' · '+u.company):'');
+    var ships=userShipments(u.email);
+    if(!ships.length){
+      $('#p_ships').innerHTML='<div class="empty-portal"><h3 style="font-size:20px;margin-bottom:10px">No shipments yet</h3><p style="margin-bottom:20px">Request your first quote and it will appear here with live milestone tracking.</p><button class="btn btn-primary" data-nav="quote">Request a Quote</button></div>';
+      return;
+    }
+    $('#p_ships').innerHTML=ships.map(function(s){
+      var d=new Date(s.created);
+      var doneCount=1; // demo: first milestone active after request
+      var track=TRACK.map(function(step,i){
+        return '<div class="tstep'+(i<doneCount?' done':'')+'"><div class="tdot"></div>'+esc(step)+'</div>';
+      }).join('');
+      return '<div class="ship">'+
+        '<div class="ship-head"><div><div class="ship-id">'+esc(s.id)+' · '+d.toLocaleDateString()+'</div>'+
+        '<div class="ship-route">'+esc(s.origin)+'<span class="arw">→</span>'+esc(s.dest)+'</div></div>'+
+        '<span class="pill req">'+esc(s.status)+'</span></div>'+
+        '<div class="ship-meta"><span>Service: <b>'+esc(s.service)+'</b></span>'+
+        (s.cartons?'<span>Cartons: <b>'+esc(s.cartons)+'</b></span>':'')+
+        (s.weight?'<span>Weight: <b>'+esc(s.weight)+' kg</b></span>':'')+'</div>'+
+        (s.details?'<p class="muted" style="font-size:13.5px;margin-bottom:18px">'+esc(s.details)+'</p>':'')+
+        '<div class="track">'+track+'</div></div>';
+    }).join('');
+  }
+
+  /* ---------- INIT ---------- */
+  if(!location.hash) location.hash='#/home';
+  render();
+})();
+</script>
+
+</body>
 </html>
